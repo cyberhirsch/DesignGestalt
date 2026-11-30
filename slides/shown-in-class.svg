@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Shown in class only. This image is copyrighted, so the public slides leave it out. Its maker and source are on the credits page.">
+<rect width="1200" height="675" fill="#11171c"/>
+<rect x="24" y="24" width="1152" height="627" rx="16" fill="none" stroke="#e6ecf2" stroke-opacity="0.25" stroke-width="3" stroke-dasharray="14 12"/>
+<g fill="none" stroke="#7fc7ff" stroke-width="5" stroke-linejoin="round" transform="translate(600 230)">
+<rect x="-70" y="-50" width="140" height="100" rx="10"/><circle cx="-28" cy="-12" r="13"/><path d="M-70 38 L-18 -2 L14 24 L36 8 L70 34"/>
+<line x1="-90" y1="70" x2="90" y2="-70" stroke="#ffb474"/>
+</g>
+<text x="600" y="390" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="60" fill="#e6ecf2">Shown in class only</text>
+<text x="600" y="450" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#b5c1cb">This image is copyrighted, so the public slides leave it out.</text>
+<text x="600" y="492" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="26" fill="#b5c1cb">Its maker and source are on the credits page.</text>
+</svg>
