@@ -1,6 +1,8 @@
 """Replace teaching-only images in an exported Dek deck with a "Shown in class only" placeholder.
 
-    python scripts/shown_in_class.py <export.html> <out.html> <image> [<image> ...]
+    python scripts/shown_in_class.py [--no-credits] <export.html> <out.html> <image> [<image> ...]
+
+--no-credits leaves out the line that points to a credits page.
 
 Each image is a file from the deck's Assets folder. The export embeds it as base64;
 it is swapped for an SVG placeholder in the same aspect ratio, so the slide layout stays.
@@ -32,11 +34,16 @@ def image_size(data):
     raise ValueError("unknown image format")
 
 
+CREDITS = True
+
+
 def placeholder(w, h):
     """An SVG of w x h units: dashed frame, crossed-out picture icon, title and note."""
     s = min(w, h * 16 / 9) / 1200          # scale relative to the 1200-wide original design
     narrow = w / h < 1.2
     lines = LINES_NARROW if narrow else LINES_WIDE
+    if not CREDITS:
+        lines = lines[:3] if narrow else lines[:1]
     fs = (min(w, h) / 675 * 26) if narrow else 26 * s
     title = (min(w, h) / 675 * 56) if narrow else 60 * s
     icon = (min(w, h) / 675) if narrow else s
@@ -45,8 +52,8 @@ def placeholder(w, h):
     cx = w / 2
     m = max(8, 24 * min(w, h) / 675)
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
-           f'aria-label="Shown in class only. This image is copyrighted, so the public slides leave it out. '
-           f'Its maker and source are on the credits page.">',
+           f'aria-label="Shown in class only. This image is copyrighted, so the public slides leave it out.'
+           + (' Its maker and source are on the credits page.' if CREDITS else '') + '">',
            f'<rect width="{w}" height="{h}" fill="#11171c"/>',
            f'<rect x="{m:.1f}" y="{m:.1f}" width="{w-2*m:.1f}" height="{h-2*m:.1f}" rx="{m*0.66:.1f}" fill="none" '
            f'stroke="#e6ecf2" stroke-opacity="0.25" stroke-width="{max(1.5, 3*icon):.1f}" stroke-dasharray="{14*icon:.1f} {12*icon:.1f}"/>',
@@ -74,15 +81,20 @@ def main(src, dst, images):
         b = base64.b64encode(data).decode()
         pat = re.compile(r"data:image/[a-z+]+;(?:[^,;\"']*;)*base64," + re.escape(b))
         n = len(pat.findall(h))
-        if n != 1:
-            raise SystemExit(f"{img}: found {n} times in the export")
+        if n == 0:
+            print(f"{Path(img).name}: not in the export, skipped")
+            continue
         svg = "data:image/svg+xml;base64," + base64.b64encode(placeholder(w, hh).encode()).decode()
         h = pat.sub(lambda m: svg, h)
-        print(f"{Path(img).name}: {w} x {hh} replaced")
+        print(f"{Path(img).name}: {w} x {hh} replaced ({n}x)")
     Path(dst).write_text(h, encoding="utf-8", newline="")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
+    args = sys.argv[1:]
+    if args and args[0] == "--no-credits":
+        CREDITS = False
+        args = args[1:]
+    if len(args) < 3:
         raise SystemExit(__doc__)
-    main(sys.argv[1], sys.argv[2], sys.argv[3:])
+    main(args[0], args[1], args[2:])
