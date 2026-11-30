@@ -328,7 +328,7 @@
     <ul class="rules">
       <li><b>Due</b> before class at the next session, unless the week says otherwise.</li>
       <li><b>Upload</b> to the course Miro board (the link is on the Learning Campus), one file named <code>WNN_Lastname</code>, e.g. <code>W02_Hirsch.pdf</code>.</li>
-      <li><b>Every PDF</b> opens with a 16:9 cover page: your name, the week and a view of the work. Week 10's print file is the exception.</li>
+      <li><b>Every PDF</b> opens with a 16:9 cover page: your name, the week and a view of the work.</li>
       <li><b>Show your process:</b> every week includes your sketches and discarded drafts.</li>
       <li><b>Generative AI:</b> allowed in any week if you declare it. Your prompts and what the tool gave you go in with your drafts; the pieces you hand in stay your own work.</li>
       <li><b>Portfolio:</b> your weekly work is graded together with the final pitch.</li>
@@ -368,7 +368,7 @@
       check: [
         "An artifact you actually want to make: a poster, a flyer, a cover, an app icon, a wallpaper, a T-shirt print, your CV — the brief lists more",
         "Your variations are genuinely different, not one idea drawn again and again",
-        "Keep your files: in Week 9 you open this piece again and say what you would do differently now"
+        "Keep your files: in Week 10 you open this piece again and say what you would do differently now"
       ]
     },
     {
@@ -506,46 +506,35 @@
       ]
     },
     {
-      n: 9, set: "1 Dec", due: "8 Dec, before class", topic: "Event Signage Pictograms", party: true,
-      theory: "Semiotics & Abstraction",
-      brief: "Five signs that work without a single word. Today the class commits to one design, and you draw your event piece for Week 10.",
+      n: 9, set: "1 Dec", due: "8 Dec, before class", topic: "The Party Screen, Animated", party: true, last: true,
+      theory: "Motion: Common Fate, Reading Time & Easing",
+      brief: "The class votes for one party design, then your designs start to move: your promo screen, and a loop for the screen in the Main Hall on the night.",
       hand: [
-        "Five pictograms as vector files (SVG or PDF): coat check, food, drinks, photo booth, exit",
-        "A photo or scan of the sheet with all five at 30 × 30 mm, printed at 100 %",
-        "The set in pure black and white",
-        "The five again on one A4, each 80 × 80 mm, printed at 100 % and brought to class on 8 Dec for the pin-up",
-        "Your sketches and discarded drafts"
+        "Your promo screen, animated: the 1920 × 1080 lobby screen from your promotion set, 8 to 15 s, as W09_Lastname_promo.mp4",
+        "An animated visual for the party: a loop of 10 to 20 s for the Main Hall screen, as W09_Lastname_party.mp4",
+        "The project files or links",
+        "Your storyboard and discarded drafts"
       ],
       check: [
-        "No PDF this week: each piece goes into its slot in your Week 9 row on the Miro board, files named W09_Lastname_…",
-        "One visual grammar: the same stroke weight, corner radius and grid, with the radius measured on the path, the centre line of the stroke",
-        "In the class design: its palette, and a style that sits with its key visual",
-        "“Exit” is the way out of the party, not the green running man: the ISO 7010 emergency sign stays as it is",
-        "Printed at 100 %, not “fit to page”. In Figma, which has no millimetres: an A4 frame is 595 × 842 px, a 30 mm icon is 85 × 85 px and an 80 mm one 227 × 227 px",
-        "Looked at from 2 m, and anything that dissolves at 30 mm simplified. 30 mm is a stress test, not the size of the signs"
+        "1920 × 1080, 30 fps, MP4, no sound",
+        "The promo screen starts and ends on the empty ground colour",
+        "The party visual's last frame matches its first: no jump when it restarts",
+        "Every line on screen at least 0.75 s per word, and never under 2 s",
+        "The class design's rules for motion: one speed and one easing for both pieces",
+        "Played the MP4 itself, full screen, from 3 m away before uploading"
       ]
     },
     {
-      n: 10, set: "8 Dec", due: "15 Dec, before class", topic: "Your Event Piece", party: true, last: true,
-      theory: "Micro-Typography & Cognitive Load",
-      tool: { href: "tools/type-lottery.html", label: "Type Lottery" },
-      brief: "The piece you drew in Week 9, in the class design, ready to print two days before the party.",
-      hand: [
-        "Your piece as a print-ready PDF at its final size, with 3 mm bleed and no crop marks (the backdrop at 1:10), plus the editable source file or a project link",
-        "A note on anything you added to the class design, and why",
-        "Your sketches and discarded drafts"
-      ],
-      check: [
-        "The right size: signs 2 × A2 · backdrop 3 × 2 m, designed at 1:10 · programme board A1 · table cards folded A6, one per dish",
-        "The programme and the menu exactly as the party fact sheet gives them, allergens included",
-        "The class design's key visual, palette and typefaces",
-        "A section printed at 100 % and read from its real distance",
-        "Signs: arrows and your Week 9 pictograms, from the main entrance to the Main Hall"
-      ]
+      n: 10, set: "8 Dec", due: "nothing to hand in", topic: "Five Signs, One Grammar",
+      theory: "Semiotics & Abstraction",
+      brief: "No homework this week. In class we play the party visuals, then draw five pictograms on one grid as a studio exercise.",
+      hand: [],
+      check: []
     },
     {
       n: 11, set: "15 Dec", due: "22 Dec, before class", topic: "Famous Font: Wallpaper",
-      theory: "Macro-Typography & Emotion",
+      tool: { href: "tools/type-lottery.html", label: "Type Lottery" },
+      theory: "Typography: Anatomy, Voice & Licences",
       brief: "Facts about a typeface you are not allowed to use — with the reveal at the end.",
       hand: [
         "Desktop wallpaper at 1920 × 1080",
@@ -740,6 +729,7 @@
       sec.append(head, h2, brief, tags, links);
 
       [["Hand in", "h", w.hand], ["Check before you upload", "c", w.check]].forEach(([title, kind, items]) => {
+        if (!items.length) return;
         const label = document.createElement("p");
         label.className = "group";
         label.textContent = title;
